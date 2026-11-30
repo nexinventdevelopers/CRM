@@ -1,0 +1,55 @@
+/* Buttons ------------------------------------------------------ */
+.btn {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--text);
+  --btn-border: var(--border-strong);
+  --btn-bg-hover: var(--surface-hover);
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  height: var(--control-h); padding: 0 var(--sp-4);
+  border: 1px solid var(--btn-border); border-radius: var(--radius-sm);
+  background: var(--btn-bg); color: var(--btn-fg);
+  font-weight: 500; font-size: var(--text-base); line-height: 1; white-space: nowrap;
+  cursor: pointer; user-select: none; text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.btn:hover { background: var(--btn-bg-hover); color: var(--btn-fg); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn.is-disabled { opacity: .55; pointer-events: none; }
+.btn .icon { width: 16px; height: 16px; }
+
+.btn-primary {
+  --btn-bg: var(--accent); --btn-fg: #fff; --btn-border: transparent; --btn-bg-hover: var(--accent-hover);
+  box-shadow: 0 1px 2px rgba(29, 39, 94, .25), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.btn-secondary { --btn-bg: var(--accent-soft); --btn-fg: var(--accent-text); --btn-border: transparent; --btn-bg-hover: var(--accent-soft-2); box-shadow: none; }
+.btn-ghost { --btn-bg: transparent; --btn-border: transparent; --btn-fg: var(--text-muted); --btn-bg-hover: var(--surface-hover); box-shadow: none; }
+.btn-ghost:hover { --btn-fg: var(--text); }
+.btn-danger { --btn-bg: var(--danger); --btn-fg: #fff; --btn-border: transparent; --btn-bg-hover: color-mix(in srgb, var(--danger) 88%, #000); }
+.btn-danger-ghost { --btn-bg: transparent; --btn-border: transparent; --btn-fg: var(--danger-text); --btn-bg-hover: var(--danger-soft); box-shadow: none; }
+.btn-success { --btn-bg: var(--success); --btn-fg: #fff; --btn-border: transparent; --btn-bg-hover: color-mix(in srgb, var(--success) 88%, #000); }
+
+.btn-sm { height: var(--control-h-sm); padding: 0 var(--sp-3); font-size: var(--text-sm); }
+.btn-lg { height: var(--control-h-lg); padding: 0 var(--sp-5); font-size: var(--text-md); }
+.btn-block { width: 100%; }
+.btn-icon { width: var(--control-h); padding: 0; }
+.btn-icon.btn-sm { width: var(--control-h-sm); }
+
+/* Loading state: <button class="btn is-loading"> */
+.btn.is-loading { color: transparent !important; pointer-events: none; }
+.btn.is-loading::after {
+  content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--btn-fg); border-right-color: transparent;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn-group { display: inline-flex; }
+.btn-group .btn { border-radius: 0; }
+.btn-group .btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.btn-group .btn:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.btn-group .btn + .btn { margin-left: -1px; }
+
+/* Kbd */
+.kbd { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); font-size: 11px; font-family: var(--font-sans); color: var(--text-subtle); box-shadow: inset 0 -1px 0 var(--border); }
