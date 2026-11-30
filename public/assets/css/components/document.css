@@ -21,6 +21,8 @@
 }
 .paper-head { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; padding-bottom: 28px; border-bottom: 2px solid #1b1f27; }
 .paper-brand { display: flex; gap: 12px; align-items: center; }
+.paper-brand.has-logo { flex-direction: column; align-items: flex-start; gap: 10px; }
+.paper-logo { display: block; max-height: 60px; max-width: 240px; width: auto; object-fit: contain; }
 .paper-brand .brand-mark { width: 44px; height: 44px; font-size: 18px; border-radius: 12px; }
 .paper-brand strong { font-size: 18px; display: block; }
 .paper-brand > div span { color: var(--p-muted); font-size: 12px; }

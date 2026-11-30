@@ -4,8 +4,12 @@ $pastDue = !$isQuote && in_array($doc['status'], ['sent', 'overdue'], true) && $
 ?>
 <article class="paper">
   <header class="paper-head">
-    <div class="paper-brand">
-      <span class="brand-mark">N</span>
+    <div class="paper-brand<?= company_logo_url() ? ' has-logo' : '' ?>">
+      <?php if ($logo = company_logo_url()): ?>
+        <img class="paper-logo" src="<?= e($logo) ?>" alt="<?= e(setting('company_name', 'Company')) ?> logo">
+      <?php else: ?>
+        <span class="brand-mark">N</span>
+      <?php endif ?>
       <div>
         <strong><?= e(setting('company_name', 'Nexinvent Solutions')) ?></strong>
         <span><?= e(setting('company_address', '')) ?><br><?= e(setting('company_email', '')) ?> · <?= e(setting('company_phone', '')) ?></span>

@@ -79,12 +79,31 @@ final class Mailer
         $mail->addAddress($to);
         $mail->isHTML(true);
         $mail->Subject = $subject;
-        $mail->Body = $html;
+        $mail->Body = self::embedInlineImages($mail, $html);
         $mail->AltBody = trim(html_entity_decode(strip_tags(preg_replace('/<(br|\/p|\/tr|\/h\d)>/i', "\n", $html))));
         try {
             $mail->send();
         } catch (MailException $e) {
             throw new \RuntimeException($mail->ErrorInfo ?: $e->getMessage());
         }
+    }
+
+    /**
+     * Gmail and Outlook block data: URIs, so swap each inline image for a CID
+     * attachment. The logo then shows without the reader having to "load images".
+     */
+    private static function embedInlineImages(PHPMailer $mail, string $html): string
+    {
+        $n = 0;
+        return preg_replace_callback(
+            '#src="data:(image/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)"#',
+            function (array $m) use ($mail, &$n): string {
+                $cid = 'inline-' . (++$n) . '@crm';
+                $ext = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'][$m[1]];
+                $mail->addStringEmbeddedImage((string) base64_decode($m[2]), $cid, "logo.$ext", PHPMailer::ENCODING_BASE64, $m[1]);
+                return 'src="cid:' . $cid . '"';
+            },
+            $html
+        ) ?? $html;
     }
 }

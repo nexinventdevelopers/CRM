@@ -11,10 +11,14 @@ $first = explode(' ', $user['name'])[0];
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e1e4ea;border-radius:14px;overflow:hidden">
         <tr><td style="padding:24px 28px;border-bottom:1px solid #e1e4ea">
+          <?php if ($logoSrc = company_logo_data_uri()): ?>
+            <img src="<?= $logoSrc ?>" alt="<?= e(setting('company_name', 'Nexinvent')) ?>" height="40" style="display:block;height:40px;width:auto;max-width:220px;border:0;outline:none">
+          <?php else: ?>
           <table role="presentation" cellpadding="0" cellspacing="0"><tr>
             <td style="width:36px;height:36px;border-radius:10px;background:#3a50d9;color:#fff;font-weight:700;font-size:16px;text-align:center;vertical-align:middle">N</td>
             <td style="padding-left:10px;font-weight:700;font-size:15px"><?= e(setting('company_name', 'Nexinvent')) ?> CRM</td>
           </tr></table>
+          <?php endif ?>
         </td></tr>
         <tr><td style="padding:28px">
           <h1 style="margin:0 0 8px;font-size:20px;line-height:1.3">Hi <?= e($first) ?>, <?= $count === 1 ? 'a follow-up is' : "$count follow-ups are" ?> overdue</h1>

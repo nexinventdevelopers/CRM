@@ -81,6 +81,15 @@ A lightweight CRM for small businesses, built with **plain PHP, MySQL and vanill
    | brian@nexinvent.test | Staff |
    | grace@nexinvent.test | Staff |
 
+## Your logo
+
+The logo appears on quotes, invoices (including print/PDF) and reminder emails. There are two ways to add it:
+
+1. **Upload it:** Admin → **Settings** → **Logo**. Drag in a PNG, JPG or WebP file of up to 512 KB. The file is saved to `public/uploads/`.
+2. **Ship it with the code:** put the file at `public/assets/img/logo.png`. This version survives the nightly demo reset, and it's the way to set the logo on the public demo, where uploads are disabled.
+
+If neither exists, the default "N" mark is shown. When emails are sent over SMTP, the logo is embedded as an inline attachment, so Gmail and Outlook show it without asking to load images. SVG is rejected on purpose, because SVG files can carry scripts.
+
 ## Automation: running the cron jobs locally
 
 The reminder job is `cron/send_reminders.php`. The Automation page's **Run now** button calls the same `ReminderService` class.
@@ -127,7 +136,7 @@ The seed data includes overdue tasks, so the first run always has emails to send
    - `'env' => 'production'`, `'debug' => false`,
    - `'url' => 'https://crm.yourdomain.co.ke'`,
    - `mail.driver` = `smtp`, using your cPanel mailbox (`mail.yourdomain.co.ke`, port 465, `ssl`).
-4. **Permissions.** `storage/logs` and `storage/cache` must be writable (755 is usually enough on cPanel).
+4. **Permissions.** `storage/logs`, `storage/cache` and `public/uploads` must be writable (755 is usually enough on cPanel).
 5. **Cron.** cPanel → **Cron Jobs**:
    ```
    Once per hour:

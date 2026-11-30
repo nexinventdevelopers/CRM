@@ -418,3 +418,56 @@ function field_id(array $p): string
 {
     return $p['id'] ?? 'f-' . preg_replace('/[^a-z0-9_-]/i', '-', rtrim($p['name'] ?? 'x', '[]'));
 }
+
+/* ------------------------------------------------------------------
+ | Company logo
+ * ------------------------------------------------------------------ */
+
+/**
+ * Path (relative to public/) of the company logo, or null to use the "N" mark.
+ * Order: logo uploaded in Settings → a file committed at assets/img/logo.{png,jpg,webp} → none.
+ */
+function company_logo_path(): ?string
+{
+    $candidates = [];
+    if ($uploaded = setting('company_logo')) {
+        $candidates[] = $uploaded;
+    }
+    foreach (['png', 'jpg', 'webp'] as $ext) {
+        $candidates[] = "assets/img/logo.$ext";
+    }
+    foreach ($candidates as $rel) {
+        if (is_file(APP_ROOT . '/public/' . $rel)) {
+            return $rel;
+        }
+    }
+    return null;
+}
+
+function company_logo_url(): ?string
+{
+    $rel = company_logo_path();
+    if (!$rel) {
+        return null;
+    }
+    return url($rel) . '?v=' . filemtime(APP_ROOT . '/public/' . $rel);
+}
+
+/**
+ * Logo as a base64 data URI for emails. The Mailer swaps it for an embedded
+ * CID attachment when sending over SMTP, so it shows in Gmail/Outlook without
+ * the recipient having to load remote images.
+ */
+function company_logo_data_uri(): ?string
+{
+    $rel = company_logo_path();
+    if (!$rel) {
+        return null;
+    }
+    $file = APP_ROOT . '/public/' . $rel;
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file);
+    if (!in_array($mime, ['image/png', 'image/jpeg', 'image/webp'], true)) {
+        return null;
+    }
+    return 'data:' . $mime . ';base64,' . base64_encode((string) file_get_contents($file));
+}

@@ -100,6 +100,8 @@ $router->post('/users/{id}/toggle', [UserController::class, 'toggle'], $admin);
 
 $router->get('/settings', [SettingsController::class, 'edit'], $admin);
 $router->post('/settings', [SettingsController::class, 'update'], $admin);
+$router->post('/settings/logo', [SettingsController::class, 'uploadLogo'], $admin);
+$router->post('/settings/logo/delete', [SettingsController::class, 'removeLogo'], $admin);
 
 $router->get('/automation', [AutomationController::class, 'index'], $admin);
 $router->post('/automation/run', [AutomationController::class, 'run'], $admin);
