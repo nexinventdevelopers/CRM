@@ -1,7 +1,12 @@
 <?php
 /**
- * Copy this file to config.php and adjust the values.
- * config.php is gitignored — never commit real credentials.
+ * Default configuration. The app runs with these values out of the box.
+ *
+ * To change anything, create app/config/config.php containing ONLY what differs, e.g.
+ *
+ *   <?php return ['db' => ['pass' => 'secret']];
+ *
+ * config.php is merged over these defaults and is gitignored — never commit real credentials.
  */
 return [
     'app' => [

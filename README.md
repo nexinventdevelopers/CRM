@@ -50,36 +50,49 @@ A lightweight CRM for small businesses, built with **plain PHP, MySQL and vanill
 
 ## Quick start (local)
 
-**Requirements:** PHP 8.1+ with `pdo_mysql` and `mbstring`, plus MySQL or MariaDB. XAMPP, Laragon, WAMP and MAMP all work.
+**Requirements:** PHP 8.1+ and MySQL/MariaDB. No `composer install` or `npm` is needed, because every dependency is already in the repo.
 
-1. **Configure.**
-   ```bash
-   cp app/config/config.example.php app/config/config.php
-   ```
-   Set your database name, user and password in `app/config/config.php`.
+### Laravel Herd (Windows / macOS)
 
-2. **Create the database and load the sample data.**
-   ```bash
-   mysql -u root -e "CREATE DATABASE crm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-   php cron/reset_demo.php --force        # imports database/schema.sql + database/seed.sql
-   ```
-   If you prefer phpMyAdmin: create the `crm` database, then import `database/schema.sql` followed by `database/seed.sql`.
+1. Put the project in your Herd sites folder, or run `herd link crm` inside the project. It's then served at **http://crm.test**.
+2. Make sure MySQL is running: Herd → **Services** → MySQL (Herd Pro), or use **DBngin**.
+3. Open **http://crm.test**. The app creates the `crm` database for you and shows a setup screen. Click **Install sample data**.
+4. Sign in with `admin@nexinvent.test` / `demo1234`.
 
-3. **Run it.** Use PHP's built-in server:
-   ```bash
-   php -S localhost:8000 -t public public/router.php
-   ```
-   Then open http://localhost:8000.
+No config file is needed. The defaults are MySQL on `127.0.0.1:3306`, user `root`, empty password, database `crm`, which is what Herd and DBngin use.
 
-   With XAMPP, put the project in `htdocs/crm` and open `http://localhost/crm/public`, or point a virtual host at `public/`.
+If your MySQL uses a different user or password, create `app/config/config.php` with **only** the values that differ:
 
-4. **Sign in.** The password for every demo account is `demo1234`.
+```php
+<?php
+return ['db' => ['pass' => 'your-password']];
+```
 
-   | Email | Role |
-   |---|---|
-   | admin@nexinvent.test | Admin |
-   | brian@nexinvent.test | Staff |
-   | grace@nexinvent.test | Staff |
+### XAMPP / Laragon / WAMP
+
+Put the project in `htdocs` (or `www`), start Apache and MySQL, then open `http://localhost/crm/public`. The same setup screen appears.
+
+### PHP's built-in server
+
+```bash
+php -S localhost:8000 -t public public/router.php
+```
+
+Then open http://localhost:8000.
+
+### Command-line alternative
+
+`php cron/reset_demo.php --force` creates the tables and reloads the sample data at any time. **This wipes existing data.**
+
+### Demo accounts
+
+The password for all three is `demo1234`.
+
+| Email | Role |
+|---|---|
+| admin@nexinvent.test | Admin |
+| brian@nexinvent.test | Staff |
+| grace@nexinvent.test | Staff |
 
 ## Your logo
 
@@ -131,7 +144,7 @@ The seed data includes overdue tasks, so the first run always has emails to send
    /home/USERNAME/public_html/    ← the *contents* of public/  (or a subdomain folder)
    ```
    `public/index.php` finds `../crm/app` automatically.
-3. **Config.** Create `crm/app/config/config.php` and set:
+3. **Config.** Create `crm/app/config/config.php`. It only needs the values that differ from the defaults. Set:
    - the database credentials,
    - `'env' => 'production'`, `'debug' => false`,
    - `'url' => 'https://crm.yourdomain.co.ke'`,
