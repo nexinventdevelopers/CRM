@@ -23,6 +23,23 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 Session::start();
 
+// First run: no database / no tables yet → show the setup screen instead of an error.
+$setup = \App\Services\Installer::status();
+if ($setup['state'] !== 'ready') {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && current_path() === '/setup' && $setup['state'] === 'no_tables') {
+        try {
+            \App\Core\Csrf::verify();
+            \App\Services\Installer::install();
+            toast('All set! Sample data loaded — sign in with a demo account.');
+            redirect('/login');
+        } catch (\Throwable $e) {
+            $setup['error'] = $e->getMessage();
+        }
+    }
+    echo View::partial('setup', ['setup' => $setup]);
+    exit;
+}
+
 $router = new Router();
 require APP_ROOT . '/app/routes.php';
 

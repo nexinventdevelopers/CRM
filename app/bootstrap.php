@@ -27,17 +27,19 @@ if (is_file(APP_ROOT . '/vendor/autoload.php')) {
 
 require APP_ROOT . '/app/core/helpers.php';
 
-$configFile = APP_ROOT . '/app/config/config.php';
-if (!is_file($configFile)) {
-    $msg = 'Missing app/config/config.php — copy app/config/config.example.php to app/config/config.php and set your database credentials.';
-    if (PHP_SAPI === 'cli') {
-        fwrite(STDERR, $msg . PHP_EOL);
-        exit(1);
+// Config: config.example.php holds working defaults (root user, no password, database "crm" on
+// 127.0.0.1 — what Herd, XAMPP, Laragon and MAMP use). app/config/config.php is OPTIONAL and only
+// needs the values you want to change; it is merged over the defaults.
+$config = require APP_ROOT . '/app/config/config.example.php';
+$localConfig = APP_ROOT . '/app/config/config.php';
+if (is_file($localConfig)) {
+    $overrides = require $localConfig;
+    if (is_array($overrides)) {
+        $config = array_replace_recursive($config, $overrides);
     }
-    http_response_code(500);
-    exit('<p style="font-family:sans-serif;padding:2rem">' . htmlspecialchars($msg) . '</p>');
 }
-$GLOBALS['__config'] = require $configFile;
+$GLOBALS['__config'] = $config;
+$GLOBALS['__config_file'] = is_file($localConfig) ? 'app/config/config.php' : 'built-in defaults (app/config/config.example.php)';
 
 date_default_timezone_set(config('app.timezone', 'Africa/Nairobi'));
 
