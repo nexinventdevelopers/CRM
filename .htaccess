@@ -1,0 +1,10 @@
+# Fallback for hosts where the whole project sits inside the web root:
+# route everything into public/ and keep app code private.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|database|cron|storage|vendor|scripts|docs)(/|$) - [F,L]
+    RewriteRule ^(\.git|composer\.(json|lock)|README\.md) - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>

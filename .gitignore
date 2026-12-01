@@ -1,0 +1,9 @@
+/app/config/config.php
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

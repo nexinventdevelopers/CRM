@@ -1,0 +1,148 @@
+/* =============================================================
+   Design tokens — the single source of truth for the UI.
+   Light theme by default, dark via [data-theme="dark"] or OS preference.
+   ============================================================= */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/inter-500.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/inter-700.woff2") format("woff2"); }
+
+:root {
+  /* Brand scale */
+  --brand-50:  #eef2ff;
+  --brand-100: #dfe6ff;
+  --brand-200: #c1cefe;
+  --brand-300: #9cb0fb;
+  --brand-400: #7089f5;
+  --brand-500: #4d68ee;
+  --brand-600: #3a50d9;
+  --brand-700: #2f40b0;
+  --brand-800: #29378a;
+  --brand-900: #1d275e;
+
+  /* Neutral scale (cool grey) */
+  --gray-0:   #ffffff;
+  --gray-25:  #fbfcfd;
+  --gray-50:  #f5f6f8;
+  --gray-100: #edeff3;
+  --gray-200: #e1e4ea;
+  --gray-300: #cbd0d9;
+  --gray-400: #98a1b0;
+  --gray-500: #6a7384;
+  --gray-600: #4b5363;
+  --gray-700: #353b47;
+  --gray-800: #21252d;
+  --gray-900: #14171c;
+
+  /* Semantic — surfaces & text */
+  --bg:             var(--gray-50);
+  --surface:        var(--gray-0);
+  --surface-2:      var(--gray-25);
+  --surface-sunken: var(--gray-100);
+  --surface-hover:  var(--gray-50);
+  --overlay:        rgba(17, 20, 26, .45);
+  --border:         var(--gray-200);
+  --border-strong:  var(--gray-300);
+  --text:           var(--gray-900);
+  --text-muted:     var(--gray-600);
+  --text-subtle:    var(--gray-500);
+  --text-inverse:   #ffffff;
+
+  /* Semantic — accent */
+  --accent:        var(--brand-600);
+  --accent-hover:  var(--brand-700);
+  --accent-soft:   var(--brand-50);
+  --accent-soft-2: var(--brand-100);
+  --accent-text:   var(--brand-700);
+  --focus-ring:    0 0 0 3px rgba(77, 104, 238, .32);
+
+  /* Status colours: base / soft background / text on soft */
+  --success: #12a06b;  --success-soft: #e5f7ef;  --success-text: #0a6c48;
+  --warning: #d98a06;  --warning-soft: #fdf3dc;  --warning-text: #8a5300;
+  --danger:  #dc3b3b;  --danger-soft:  #fdeaea;  --danger-text:  #a32121;
+  --info:    #1b8fd6;  --info-soft:    #e4f3fc;  --info-text:    #0d5f92;
+  --neutral: var(--gray-500); --neutral-soft: var(--gray-100); --neutral-text: var(--gray-700);
+
+  /* Avatar tones */
+  --tone-1: #4d68ee; --tone-2: #12a06b; --tone-3: #d98a06; --tone-4: #c2418d; --tone-5: #1b8fd6; --tone-6: #7a52d1;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-md:   16px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  32px;
+  --leading:   1.5;
+
+  /* Spacing (4px base) */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, .05);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04);
+  --shadow-md: 0 8px 24px -6px rgba(16, 24, 40, .14), 0 2px 6px rgba(16, 24, 40, .06);
+  --shadow-lg: 0 24px 48px -12px rgba(16, 24, 40, .25);
+
+  /* Controls */
+  --control-h-sm: 32px;
+  --control-h:    38px;
+  --control-h-lg: 44px;
+
+  /* Layout */
+  --sidebar-w: 248px;
+  --topbar-h:  60px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+
+  color-scheme: light;
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+  --bg:             #0e1014;
+  --surface:        #15181e;
+  --surface-2:      #181c23;
+  --surface-sunken: #0b0d10;
+  --surface-hover:  #1d222a;
+  --overlay:        rgba(0, 0, 0, .6);
+  --border:         #262b35;
+  --border-strong:  #343a46;
+  --text:           #e9ecf1;
+  --text-muted:     #a3abb9;
+  --text-subtle:    #7d8696;
+
+  --accent:        #6a84f6;
+  --accent-hover:  #8399f8;
+  --accent-soft:   rgba(106, 132, 246, .14);
+  --accent-soft-2: rgba(106, 132, 246, .24);
+  --accent-text:   #a7b6fb;
+  --focus-ring:    0 0 0 3px rgba(106, 132, 246, .4);
+
+  --success: #2cc48a;  --success-soft: rgba(44, 196, 138, .14);  --success-text: #5fdcaa;
+  --warning: #f0a92e;  --warning-soft: rgba(240, 169, 46, .14);  --warning-text: #f6c46d;
+  --danger:  #f06464;  --danger-soft:  rgba(240, 100, 100, .14); --danger-text:  #f79a9a;
+  --info:    #43aaea;  --info-soft:    rgba(67, 170, 234, .14);  --info-text:    #85c8f2;
+  --neutral: #7d8696;  --neutral-soft: rgba(125, 134, 150, .16); --neutral-text: #c2c8d2;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .5);
+  --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .03);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .04);
+
+  color-scheme: dark;
+}
